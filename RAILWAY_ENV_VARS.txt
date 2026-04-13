@@ -1,0 +1,74 @@
+# ══════════════════════════════════════════════════════════════════
+#  CINE VIBE – Railway Environment Variables Reference
+#  Copy each block into the matching Railway service's Variables tab
+# ══════════════════════════════════════════════════════════════════
+#
+#  SHARED SECRETS (use the SAME value in every service that needs them)
+#  JWT_SECRET       = cineVibe2026_jwtS3cr3t_xK9mPqR7
+#  ADMIN_KEY        = adminCineVibe_9x2024!
+#
+#  Railway gives you these URLs automatically when you add plugins:
+#  MONGO_URL        → from the MongoDB plugin  (looks like: mongodb://mongo:xxx@xxx/xxx)
+#  REDIS_URL        → from the Redis plugin    (looks like: redis://default:xxx@xxx:xxx)
+#  RABBITMQ_URL     → from the RabbitMQ plugin (looks like: amqps://xxx:xxx@xxx/xxx)
+# ══════════════════════════════════════════════════════════════════
+
+
+# ── 1. CLIENT ─────────────────────────────────────────────────────
+# Paste into: client service → Variables
+# Replace YOUR_GATEWAY_URL with the public URL Railway gives your gateway service
+VITE_API_BASE_URL=https://YOUR_GATEWAY_URL.railway.app
+
+
+# ── 2. GATEWAY ────────────────────────────────────────────────────
+# Paste into: gateway service → Variables
+# Replace each YOUR_xxx_URL with the private Railway URL of that service
+PORT=4000
+JWT_SECRET=cineVibe2026_jwtS3cr3t_xK9mPqR7
+AUTH_SERVICE_URL=https://YOUR_AUTH_URL.railway.app
+MOVIE_SERVICE_URL=https://YOUR_MOVIE_URL.railway.app
+BOOKING_SERVICE_URL=https://YOUR_BOOKING_URL.railway.app
+PAYMENT_SERVICE_URL=https://YOUR_PAYMENT_URL.railway.app
+NOTIFICATION_SERVICE_URL=https://YOUR_NOTIFICATION_URL.railway.app
+EVENT_SERVICE_URL=https://YOUR_EVENT_URL.railway.app
+
+
+# ── 3. AUTH SERVICE ───────────────────────────────────────────────
+PORT=4001
+MONGO_URI=${{MongoDB.MONGO_URL}}/ticket_auth
+JWT_SECRET=cineVibe2026_jwtS3cr3t_xK9mPqR7
+ADMIN_REGISTRATION_KEY=adminCineVibe_9x2024!
+
+
+# ── 4. MOVIE SERVICE ──────────────────────────────────────────────
+PORT=4002
+MONGO_URI=${{MongoDB.MONGO_URL}}/ticket_movie
+JWT_SECRET=cineVibe2026_jwtS3cr3t_xK9mPqR7
+
+
+# ── 5. EVENT SERVICE ──────────────────────────────────────────────
+PORT=4006
+MONGO_URI=${{MongoDB.MONGO_URL}}/ticket_event
+JWT_SECRET=cineVibe2026_jwtS3cr3t_xK9mPqR7
+
+
+# ── 6. BOOKING SERVICE ────────────────────────────────────────────
+PORT=4003
+MONGO_URI=${{MongoDB.MONGO_URL}}/ticket_booking
+JWT_SECRET=cineVibe2026_jwtS3cr3t_xK9mPqR7
+RABBITMQ_URL=${{RabbitMQ.AMQP_URL}}
+REDIS_URL=${{Redis.REDIS_URL}}
+SEAT_LOCK_TTL_SECONDS=300
+PAYMENT_MAX_RETRIES=3
+
+
+# ── 7. PAYMENT SERVICE ────────────────────────────────────────────
+PORT=4004
+RABBITMQ_URL=${{RabbitMQ.AMQP_URL}}
+PAYMENT_MAX_RETRIES=3
+PAYMENT_RETRY_DELAY_MS=5000
+
+
+# ── 8. NOTIFICATION SERVICE ───────────────────────────────────────
+PORT=4005
+RABBITMQ_URL=${{RabbitMQ.AMQP_URL}}
